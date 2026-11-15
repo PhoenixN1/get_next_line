@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: momellou <momellou@student.42.fr>          +#+  +:+       +#+        */
+/*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 21:35:29 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/14 21:50:23 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/15 13:08:02 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,18 +22,15 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-char	*ft_strchr(const char *s, int c)
+char	*ft_strchr(const char *s)
 {
-	unsigned char	ch;
-
-	ch = (unsigned char)c;
 	while (*s)
 	{
-		if ((unsigned char)*s == ch)
+		if ((unsigned char)*s == '\n')
 			return ((char *)s);
 		s++;
 	}
-	if ((unsigned char)*s == ch)
+	if ((unsigned char)*s == '\n')
 		return ((char *)s);
 	return (NULL);
 }
