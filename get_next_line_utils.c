@@ -6,7 +6,7 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 21:35:29 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/15 17:13:39 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/15 17:39:55 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,7 @@ char	*ft_strjoin(char *s1, char *s2)
 {
 	size_t		i;
 	size_t		j;
-	// size_t			size1;
-	char	*str;
-	// char	*str2;
+	char		*str;
 
 	if (!s1 || !s2)
 		return (NULL);
@@ -73,7 +71,7 @@ char	*ft_strdup( char *s)
 	size_t	len;
 	size_t	i;
 
-	if (!s)//verifie s ajouter ou non
+	if (!s)
 		return (NULL);
 	len = ft_strlen(s);
 	dup = malloc(sizeof(char) * (len + 1));
