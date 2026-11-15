@@ -6,13 +6,13 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 21:35:29 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/15 13:08:02 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/15 17:13:39 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(const char *s)
+size_t	ft_strlen( char *s)
 {
 	size_t	i;
 
@@ -22,24 +22,28 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-char	*ft_strchr(const char *s)
+char	*ft_strchr(char *s, int c)
 {
+	if (!s)
+		return (NULL);
 	while (*s)
 	{
-		if ((unsigned char)*s == '\n')
-			return ((char *)s);
+		if (*s == (char)c)
+			return (s);
 		s++;
 	}
-	if ((unsigned char)*s == '\n')
-		return ((char *)s);
+	if (*s == (char)c)
+		return (s);
 	return (NULL);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
 	size_t		i;
 	size_t		j;
+	// size_t			size1;
 	char	*str;
+	// char	*str2;
 
 	if (!s1 || !s2)
 		return (NULL);
@@ -63,7 +67,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (str);
 }
 
-char	*ft_strdup(const char *s)
+char	*ft_strdup( char *s)
 {
 	char	*dup;
 	size_t	len;
@@ -85,7 +89,7 @@ char	*ft_strdup(const char *s)
 	return (dup);
 }
 
-char	*ft_substr(char const *s, unsigned int start, size_t len)
+char	*ft_substr(char *s, unsigned int start, size_t len)
 {
 	char	*str;
 	size_t	i;
