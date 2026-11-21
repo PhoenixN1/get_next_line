@@ -6,7 +6,7 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 21:37:44 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/19 15:25:51 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/21 12:33:24 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,13 @@ static char	*read_loop(int fd, char *stash, char *buffer)
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
-			return (free(buffer), free(stash), NULL);
+			return (free(buffer), NULL);
 		buffer[bytes] = '\0';
 		if (bytes == 0)
 			break ;
 		temp = ft_strjoin(stash, buffer);
 		if (!temp)
-			return (free(buffer), free(stash), NULL);
+			return (free(buffer), NULL);
 		free(stash);
 		stash = temp;
 	}
@@ -103,7 +103,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	if (!stash)
-		stash = ft_strdup("");
+		stash = "";
 	if (!stash)
 		return (NULL);
 	stash = read_file(fd, stash);

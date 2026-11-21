@@ -6,7 +6,7 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 21:35:29 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/19 15:28:54 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/20 22:22:08 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ size_t	ft_strlen( char *s)
 	size_t	i;
 
 	i = 0;
-	if(s == NULL)
+	if (s == NULL)
 		return (0);
 	while (s[i])
 		i++;

@@ -6,20 +6,19 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:44:40 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/19 16:20:37 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/20 15:02:44 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-
 # include <fcntl.h>
 # include <stdlib.h>
 # include <unistd.h>
 
 # ifndef BUFFER_SIZE
-	#  define BUFFER_SIZE 20
+#  define BUFFER_SIZE 20
 # endif
 
 char	*get_next_line(int fd);
