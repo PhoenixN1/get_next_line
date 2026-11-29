@@ -6,7 +6,7 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:44:40 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/20 15:02:44 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/29 02:46:43 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,13 @@
 # endif
 
 char	*get_next_line(int fd);
-size_t	ft_strlen(char *s);
-char	*ft_strchr(char *s, int c);
-char	*ft_strdup(char *s);
-char	*ft_substr(char *s, unsigned int start, size_t len);
-char	*ft_strjoin(char *s1, char *s2);
+size_t	ft_stc_strlen(char *s);
+char	*ft_stc_strchr(char *s, int c);
+char	*ft_stc_strdup(char *s);
+char	*ft_substc_str(char *s, unsigned int start, size_t len);
+char	*ft_stc_strjoin(char *s1, char *s2);
 char	*read_file(int fd, char *stash);
 char	*extract_line(char *stash);
-char	*clean_stash(char *stash);
+char	*clean_stc_str(char *stash);
 
 #endif

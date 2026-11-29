@@ -6,13 +6,13 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 21:35:29 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/20 22:22:08 by momellou         ###   ########.fr       */
+/*   Updated: 2026/11/29 02:46:43 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen( char *s)
+size_t	ft_stc_strlen(char *s)
 {
 	size_t	i;
 
@@ -24,7 +24,7 @@ size_t	ft_strlen( char *s)
 	return (i);
 }
 
-char	*ft_strchr(char *s, int c)
+char	*ft_stc_strchr(char *s, int c)
 {
 	if (!s)
 		return (NULL);
@@ -39,15 +39,15 @@ char	*ft_strchr(char *s, int c)
 	return (NULL);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+char	*ft_stc_strjoin(char *s1, char *s2)
 {
-	size_t		i;
-	size_t		j;
-	char		*str;
+	size_t	i;
+	size_t	j;
+	char	*str;
 
 	if (!s1 || !s2)
 		return (NULL);
-	str = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
+	str = malloc(ft_stc_strlen(s1) + ft_stc_strlen(s2) + 1);
 	if (!str)
 		return (NULL);
 	i = 0;
@@ -67,7 +67,7 @@ char	*ft_strjoin(char *s1, char *s2)
 	return (str);
 }
 
-char	*ft_strdup( char *s)
+char	*ft_stc_strdup(char *s)
 {
 	char	*dup;
 	size_t	len;
@@ -75,7 +75,7 @@ char	*ft_strdup( char *s)
 
 	if (!s)
 		return (NULL);
-	len = ft_strlen(s);
+	len = ft_stc_strlen(s);
 	dup = malloc(sizeof(char) * (len + 1));
 	if (!dup)
 		return (NULL);
@@ -89,17 +89,17 @@ char	*ft_strdup( char *s)
 	return (dup);
 }
 
-char	*ft_substr(char *s, unsigned int start, size_t len)
+char	*ft_substc_str(char *s, unsigned int start, size_t len)
 {
 	char	*str;
 	size_t	i;
 
 	if (!s)
 		return (NULL);
-	if (start >= ft_strlen(s))
-		return (ft_strdup(""));
-	if (len > ft_strlen(s + start))
-		len = ft_strlen(s + start);
+	if (start >= ft_stc_strlen(s))
+		return (ft_stc_strdup(""));
+	if (len > ft_stc_strlen(s + start))
+		len = ft_stc_strlen(s + start);
 	str = malloc(sizeof(char) * (len + 1));
 	if (!str)
 		return (NULL);
