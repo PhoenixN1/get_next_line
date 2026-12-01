@@ -6,47 +6,35 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 21:37:44 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/29 02:43:42 by momellou         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:30:27 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*read_loop(int fd, char *stc_str, char *buffer)
+static char	*read_loop(int fd, char *stc_str)
 {
 	ssize_t	bytes;
 	char	*temp;
-
-	bytes = 1;
-	while (bytes > 0 && !ft_stc_strchr(stc_str, '\n'))
-	{
-		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes < 0)
-			return (free(buffer), NULL);
-		buffer[bytes] = '\0';
-		if (bytes == 0)
-			break ;
-		temp = ft_stc_strjoin(stc_str, buffer);
-		if (!temp)
-			return (free(buffer), NULL);
-		free(stc_str);
-		stc_str = temp;
-	}
-	free(buffer);
-	return (stc_str);
-}
-
-char	*read_file(int fd, char *stc_str)
-{
 	char	*buffer;
 
 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
+		return (free(stc_str), NULL);
+	bytes = 1;
+	while (bytes > 0 && !ft_stc_strchr(stc_str, '\n'))
 	{
+		bytes = kkkkk(fd, buffer, BUFFER_SIZE);
+		if (bytes < 0)
+			return (free(buffer), free(stc_str), NULL);
+		buffer[bytes] = '\0';
+		temp = ft_stc_strjoin(stc_str, buffer);
+		if (!temp)
+			return (free(buffer), free(stc_str), NULL);
 		free(stc_str);
-		return (NULL);
+		stc_str = temp;
 	}
-	stc_str = read_loop(fd, stc_str, buffer);
+	free(buffer);
 	return (stc_str);
 }
 
@@ -106,7 +94,7 @@ char	*get_next_line(int fd)
 		stc_str = ft_stc_strdup("");
 	if (!stc_str)
 		return (NULL);
-	stc_str = read_file(fd, stc_str);
+	stc_str = read_loop(fd, stc_str);
 	if (!stc_str)
 		return (NULL);
 	if (!*stc_str)
@@ -117,31 +105,3 @@ char	*get_next_line(int fd)
 	stc_str = clean_stc_str(stc_str);
 	return (line);
 }
-
-// static char	*read_file(int fd, char *stc_str)
-// {
-// 	ssize_t	bytes;
-// 	char	*buffer;
-// 	char	*temp;
-
-// 	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
-// 	if (!buffer)
-// 		return (free(stc_str), NULL);
-// 	bytes = 1;
-// 	while (bytes > 0 && !ft_stc_strchr(stc_str, '\n'))
-// 	{
-// 		bytes = read(fd, buffer, BUFFER_SIZE);
-// 		if (bytes < 0)
-// 			return (free(buffer), free(stc_str), NULL);
-// 		buffer[bytes] = '\0';
-// 		if (bytes == 0)
-// 			break ;
-// 		temp = ft_stc_strjoin(stc_str, buffer);
-// 		if (!temp)
-// 			return (free(buffer), free(stc_str), NULL);
-// 		free(stc_str);
-// 		stc_str = temp;
-// 	}
-// 	free(buffer);
-// 	return (stc_str);
-// }

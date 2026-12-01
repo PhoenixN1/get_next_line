@@ -6,14 +6,13 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:44:40 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/29 02:46:43 by momellou         ###   ########.fr       */
+/*   Updated: 2026/12/01 12:27:48 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
-# include <fcntl.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -27,8 +26,8 @@ char	*ft_stc_strchr(char *s, int c);
 char	*ft_stc_strdup(char *s);
 char	*ft_substc_str(char *s, unsigned int start, size_t len);
 char	*ft_stc_strjoin(char *s1, char *s2);
-char	*read_file(int fd, char *stash);
-char	*extract_line(char *stash);
-char	*clean_stc_str(char *stash);
+char	*read_file(int fd, char *stc_str);
+char	*extract_line(char *stc_str);
+char	*clean_stc_str(char *stc_str);
 
 #endif
