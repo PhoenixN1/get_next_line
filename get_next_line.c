@@ -24,7 +24,7 @@ static char	*read_loop(int fd, char *stc_str)
 	bytes = 1;
 	while (bytes > 0 && !ft_stc_strchr(stc_str, '\n'))
 	{
-		bytes = kkkkk(fd, buffer, BUFFER_SIZE);
+		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes < 0)
 			return (free(buffer), free(stc_str), NULL);
 		buffer[bytes] = '\0';

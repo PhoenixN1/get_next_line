@@ -29,5 +29,5 @@ char	*ft_stc_strjoin(char *s1, char *s2);
 char	*read_file(int fd, char *stc_str);
 char	*extract_line(char *stc_str);
 char	*clean_stc_str(char *stc_str);
-
+// int open(const char *pathname, int oflag,  mode_t mode );
 #endif
