@@ -6,7 +6,7 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 02:34:27 by momellou          #+#    #+#             */
-/*   Updated: 2026/11/29 11:32:49 by momellou         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:44:54 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 # endif
 
 # ifndef FD_MAX
-#  define FD_MAX 1024
+#  define FD_MAX 1048576
 # endif
 
 char	*get_next_line(int fd);

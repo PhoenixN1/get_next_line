@@ -6,7 +6,7 @@
 /*   By: momellou <momellou@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 09:44:40 by momellou          #+#    #+#             */
-/*   Updated: 2026/12/01 12:27:48 by momellou         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:44:26 by momellou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,5 @@ char	*ft_stc_strjoin(char *s1, char *s2);
 char	*read_file(int fd, char *stc_str);
 char	*extract_line(char *stc_str);
 char	*clean_stc_str(char *stc_str);
-// int open(const char *pathname, int oflag,  mode_t mode );
+
 #endif
